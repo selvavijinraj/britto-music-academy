@@ -35,7 +35,7 @@ export default function HomePage({ artist, feedbacks, loading, error, onFeedback
       />
       <main>
         <Hero tagline={artist?.tagline} />
-        <About artist={artist} loading={loading} error={error} />
+        <About artist={artist} loading={false} error={null} />
         <StudentFeedback
           feedbacks={feedbacks}
           loading={loading}

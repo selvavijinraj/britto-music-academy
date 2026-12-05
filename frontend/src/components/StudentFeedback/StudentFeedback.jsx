@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageSquarePlus, Quote, Send, Star } from 'lucide-react';
 import { portfolioApi } from '../../services/api';
+import StudioWarmupLoader from './StudioWarmupLoader';
 import './StudentFeedback.css';
 
 const INITIAL_FEEDBACK = {
@@ -260,11 +261,7 @@ export default function StudentFeedback({ feedbacks, loading, error, onFeedbackC
           </motion.form>
         )}
 
-        {loading && (
-          <div className="state-box" aria-busy="true">
-            Loading student feedback...
-          </div>
-        )}
+        {loading && <StudioWarmupLoader />}
 
         {!loading && error && (
           <div className="state-box state-box--error" role="alert">

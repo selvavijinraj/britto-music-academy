@@ -22,6 +22,7 @@ export default function BookClassPage({ artist }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [slowSubmit, setSlowSubmit] = useState(false);
   const [serverError, setServerError] = useState(null);
   const [confirmation, setConfirmation] = useState(null);
   const [videoReady, setVideoReady] = useState(false);
@@ -71,6 +72,8 @@ export default function BookClassPage({ artist }) {
     }
 
     setSubmitting(true);
+    setSlowSubmit(false);
+    const slowTimer = setTimeout(() => setSlowSubmit(true), 4000);
     try {
       const response = await portfolioApi.createBooking(form);
       setConfirmation(response);
@@ -83,6 +86,8 @@ export default function BookClassPage({ artist }) {
       }
       setServerError(data?.message || 'Unable to complete booking. Please try again.');
     } finally {
+      clearTimeout(slowTimer);
+      setSlowSubmit(false);
       setSubmitting(false);
     }
   };
@@ -395,6 +400,12 @@ export default function BookClassPage({ artist }) {
                 <Send size={15} aria-hidden="true" />
                 {submitting ? 'BOOKING...' : 'CONFIRM CLASS BOOKING'}
               </button>
+
+              {slowSubmit && (
+                <p className="booking-info-card__note">
+                  Waking up the booking server — please hold on for a few seconds...
+                </p>
+              )}
             </motion.form>
           </div>
         </div>

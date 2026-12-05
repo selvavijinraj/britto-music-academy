@@ -5,6 +5,7 @@ import { ArrowLeft, CalendarCheck } from 'lucide-react';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 import { FeedbackCard } from '../components/StudentFeedback/StudentFeedback';
+import StudioWarmupLoader from '../components/StudentFeedback/StudioWarmupLoader';
 import './AllFeedbackPage.css';
 
 export default function AllFeedbackPage({ artist, feedbacks, loading, error }) {
@@ -37,11 +38,7 @@ export default function AllFeedbackPage({ artist, feedbacks, loading, error }) {
             </p>
           </motion.div>
 
-          {loading && (
-            <div className="state-box" aria-busy="true">
-              Loading student feedback...
-            </div>
-          )}
+          {loading && <StudioWarmupLoader />}
 
           {!loading && error && (
             <div className="state-box state-box--error" role="alert">
