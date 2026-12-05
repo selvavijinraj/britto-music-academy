@@ -176,6 +176,50 @@ export default function Hero() {
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
+    const transitionToMessage = (nextMsgIndex, isForward = true) => {
+      if (
+        isUnmounted ||
+        !headlineRef.current ||
+        !leadRef.current ||
+        !accentRef.current
+      ) {
+        return;
+      }
+
+      currentMessageIndexRef.current = nextMsgIndex;
+      const nextMsg = PROMO_MESSAGES[nextMsgIndex];
+      const headlineEl = headlineRef.current;
+      const subtitleEl = subtitleRef.current;
+
+      gsap.killTweensOf([headlineEl, subtitleEl].filter(Boolean));
+      gsap.to([headlineEl, subtitleEl].filter(Boolean), {
+        opacity: 0,
+        y: isForward ? -16 : 16,
+        duration: 0.16,
+        ease: 'power2.in',
+        onComplete: () => {
+          if (
+            isUnmounted ||
+            !headlineRef.current ||
+            !leadRef.current ||
+            !accentRef.current
+          ) {
+            return;
+          }
+          leadRef.current.textContent = nextMsg.lead;
+          accentRef.current.textContent = nextMsg.accent;
+          if (subtitleRef.current) {
+            subtitleRef.current.textContent = nextMsg.subtitle;
+          }
+          gsap.fromTo(
+            [headlineRef.current, subtitleRef.current].filter(Boolean),
+            { opacity: 0, y: isForward ? 18 : -18 },
+            { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+          );
+        },
+      });
+    };
+
     const mm = gsap.matchMedia();
     mm.add('(min-width: 769px)', () => {
       const state = { frame: 0 };
@@ -204,45 +248,8 @@ export default function Hero() {
 
             const nextMsgIndex = getMessageIndex(self.progress);
             const prevMsgIndex = currentMessageIndexRef.current;
-            if (
-              nextMsgIndex !== prevMsgIndex &&
-              headlineRef.current &&
-              leadRef.current &&
-              accentRef.current
-            ) {
-              currentMessageIndexRef.current = nextMsgIndex;
-              const isForward = nextMsgIndex > prevMsgIndex;
-              const nextMsg = PROMO_MESSAGES[nextMsgIndex];
-              const headlineEl = headlineRef.current;
-              const subtitleEl = subtitleRef.current;
-
-              gsap.killTweensOf([headlineEl, subtitleEl].filter(Boolean));
-              gsap.to([headlineEl, subtitleEl].filter(Boolean), {
-                opacity: 0,
-                y: isForward ? -16 : 16,
-                duration: 0.16,
-                ease: 'power2.in',
-                onComplete: () => {
-                  if (
-                    isUnmounted ||
-                    !headlineRef.current ||
-                    !leadRef.current ||
-                    !accentRef.current
-                  ) {
-                    return;
-                  }
-                  leadRef.current.textContent = nextMsg.lead;
-                  accentRef.current.textContent = nextMsg.accent;
-                  if (subtitleRef.current) {
-                    subtitleRef.current.textContent = nextMsg.subtitle;
-                  }
-                  gsap.fromTo(
-                    [headlineRef.current, subtitleRef.current].filter(Boolean),
-                    { opacity: 0, y: isForward ? 18 : -18 },
-                    { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
-                  );
-                },
-              });
+            if (nextMsgIndex !== prevMsgIndex) {
+              transitionToMessage(nextMsgIndex, nextMsgIndex > prevMsgIndex);
             }
           },
         },
@@ -260,6 +267,13 @@ export default function Hero() {
       if (subtitleRef.current) {
         subtitleRef.current.textContent = PROMO_MESSAGES[0].subtitle;
       }
+
+      const mobileTimer = setInterval(() => {
+        const nextIdx = (currentMessageIndexRef.current + 1) % PROMO_MESSAGES.length;
+        transitionToMessage(nextIdx, true);
+      }, 3500);
+
+      return () => clearInterval(mobileTimer);
     });
 
     const refreshTimer = setTimeout(() => {

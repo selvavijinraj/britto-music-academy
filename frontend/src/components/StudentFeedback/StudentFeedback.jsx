@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageSquarePlus, Quote, Send, Star } from 'lucide-react';
 import { portfolioApi } from '../../services/api';
@@ -11,7 +12,7 @@ const INITIAL_FEEDBACK = {
   feedbackText: '',
 };
 
-function FeedbackCard({ item }) {
+export function FeedbackCard({ item }) {
   return (
     <article className="feedback-card">
       <div className="feedback-card__top">
@@ -296,9 +297,16 @@ export default function StudentFeedback({ feedbacks, loading, error, onFeedbackC
             </div>
 
             <div className="feedback-mobile-list" aria-label="Student testimonials">
-              {feedbacks.map((item) => (
+              {feedbacks.slice(0, 2).map((item) => (
                 <FeedbackCard key={`m-${item.id}`} item={item} />
               ))}
+              {feedbacks.length > 2 && (
+                <div className="feedback-mobile-actions">
+                  <Link to="/feedback" className="btn btn--outline feedback-mobile-see-all">
+                    SEE ALL FEEDBACKS ({feedbacks.length})
+                  </Link>
+                </div>
+              )}
             </div>
           </>
         )}
