@@ -1,0 +1,39 @@
+@media (max-width: 1024px) {
+  :root {
+    --nav-height: 74px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 66px;
+    --section-padding-y: clamp(3.5rem, 10vw, 4.75rem);
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 340px;
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 1.125rem;
+  }
+
+  .btn {
+    max-width: none;
+  }
+}

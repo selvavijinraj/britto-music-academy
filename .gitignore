@@ -1,0 +1,18 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Backend build & IDE files
+backend/target/
+backend/*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
