@@ -1,7 +1,6 @@
 package com.portfolio.config;
 
 import com.portfolio.entity.Artist;
-import com.portfolio.entity.ClassMode;
 import com.portfolio.entity.StudentFeedback;
 import com.portfolio.repository.ArtistRepository;
 import com.portfolio.repository.StudentFeedbackRepository;
@@ -50,32 +49,9 @@ public class DataInitializer implements CommandLineRunner {
             artistRepository.save(artist);
         }
 
-        if (feedbackRepository.count() == 0) {
-            StudentFeedback f1 = new StudentFeedback();
-            f1.setStudentName("[Editable Student Name 1]");
-            f1.setClassMode(ClassMode.ONLINE);
-            f1.setRating(5);
-            f1.setFeedbackText(
-                    "[Editable Student Feedback Placeholder] Replace with real student feedback describing the clarity of the 20-minute demo and structured online keyboard lessons.");
-            f1.setIsPlaceholder(true);
-
-            StudentFeedback f2 = new StudentFeedback();
-            f2.setStudentName("[Editable Student Name 2]");
-            f2.setClassMode(ClassMode.OFFLINE);
-            f2.setRating(5);
-            f2.setFeedbackText(
-                    "[Editable Student Feedback Placeholder] Replace with a verified testimonial highlighting hands-on technique, chord progressions, and rhythm guidance during offline classes.");
-            f2.setIsPlaceholder(true);
-
-            StudentFeedback f3 = new StudentFeedback();
-            f3.setStudentName("[Editable Student Name 3]");
-            f3.setClassMode(ClassMode.ONLINE);
-            f3.setRating(5);
-            f3.setFeedbackText(
-                    "[Editable Student Feedback Placeholder] Replace with real feedback from students learning keyboard with Richard Sornaraj A.");
-            f3.setIsPlaceholder(true);
-
-            feedbackRepository.saveAll(List.of(f1, f2, f3));
+        List<StudentFeedback> placeholders = feedbackRepository.findByIsPlaceholderTrue();
+        if (!placeholders.isEmpty()) {
+            feedbackRepository.deleteAllInBatch(placeholders);
         }
     }
 }

@@ -20,7 +20,7 @@ public class StudentFeedbackService {
 
     @Transactional(readOnly = true)
     public List<StudentFeedbackDto> getAllFeedback() {
-        return feedbackRepository.findAllByOrderByCreatedAtDesc()
+        return feedbackRepository.findByIsPlaceholderFalseOrderByCreatedAtDesc()
                 .stream()
                 .map(this::toDto)
                 .toList();

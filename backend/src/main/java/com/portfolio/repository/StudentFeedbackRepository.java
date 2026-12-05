@@ -9,4 +9,8 @@ import java.util.List;
 @Repository
 public interface StudentFeedbackRepository extends JpaRepository<StudentFeedback, Long> {
     List<StudentFeedback> findAllByOrderByCreatedAtDesc();
+
+    List<StudentFeedback> findByIsPlaceholderFalseOrderByCreatedAtDesc();
+
+    List<StudentFeedback> findByIsPlaceholderTrue();
 }
